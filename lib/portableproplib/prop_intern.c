@@ -573,7 +573,7 @@ _prop_xml_intern_decode_string(struct _prop_object_internalize_context *ctx,
 
 	for (;;) {
 		if (_PROP_EOF(*src)) {
-			return true;
+			return false;
 		}
 		if (*src == '<') {
 			break;
