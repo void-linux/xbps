@@ -18,14 +18,6 @@
 # define ABS(x) ((x) > 0 ? (x) : -(x))
 #endif
 
-#define typeof(x) __typeof__(x)
-
-#define container_of(ptr, type, member)                                        \
-	({                                                                     \
-		const typeof(((type *)0)->member) *__mptr = ptr;               \
-		((type *)((uintptr_t)__mptr - offsetof(type, member)));        \
-	})
-
 #define struct_size(ptr, member, count)                                        \
 	((sizeof(*(ptr)->member) * (count)) + sizeof(*(ptr)))
 
