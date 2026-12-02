@@ -148,8 +148,14 @@ xbps_path_rel(char *dst, size_t dstlen, const char *from, const char *to)
 		if (*top == '/')
 			suffix = top;
 
-	for (up = -1, fromp--; fromp && *fromp; fromp = strchr(fromp+1, '/'), up++)
-		;
+	up = -1;
+	if (fromp > frombuf) {
+		fromp--;
+		for (; fromp && *fromp; fromp = strchr(fromp+1, '/'), up++)
+			;
+	} else {
+		up = 0;
+	}
 
 	while (up--) {
 		for (const char *x = "../"; *x; x++) {
