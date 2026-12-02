@@ -133,6 +133,7 @@ ATF_TC_BODY(xbps_path_rel, tc)
 	REL("/root/usr/bin//tar", "/root/usr/libexec/gtar", "../libexec/gtar");
 	REL("/root/usr/bin//tar", "/root/usr/libexec//gtar", "../libexec/gtar");
 	REL("/usr/bin/file", "/usr/bin/fileA", "fileA");
+	REL("A", "B", "");
 }
 
 ATF_TC(xbps_path_join);
