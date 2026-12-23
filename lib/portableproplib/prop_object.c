@@ -713,7 +713,12 @@ _prop_object_internalize_context_alloc(const char *xml)
 		if (_PROP_EOF(*xml) || *xml != '<')
 			goto bad;
 
-#define	MATCH(str)	(memcmp(&xml[1], str, sizeof(str) - 1) == 0)
+/*
+ * strncmp, not memcmp: the input is only known to be NUL-terminated,
+ * so a truncated input (e.g. a lone '<') must not be read past the
+ * terminator when comparing against a longer literal.
+ */
+#define	MATCH(str)	(strncmp(&xml[1], str, sizeof(str) - 1) == 0)
 
 		/*
 		 * Skip over the XML preamble that Apple XML property
